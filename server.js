@@ -758,4 +758,8 @@ if (require.main === module) {
   });
 }
 
-module.exports = { handleRequest };
+// Export the request handler itself so Vercel can use this file as the
+// zero-configuration Node.js entrypoint. Keep the named export for the
+// dedicated /api route and local consumers.
+module.exports = handleRequest;
+module.exports.handleRequest = handleRequest;
